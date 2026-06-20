@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Design System Extractor</title>
+  </head>
+  <body>
+    <header class="appbar">
+      <img class="logo" src="icons/icon48.png" alt="" />
+      <div class="appbar-text">
+        <h1>Design System</h1>
+        <p class="sub">Extrai tokens e gera .md para IA</p>
+      </div>
+    </header>
+
+    <div class="field">
+      <span class="field-label">Nível de detalhe</span>
+      <div class="segment" id="seg-detail">
+        <button class="seg active" data-val="full" type="button">Completo</button>
+        <button class="seg" data-val="lite" type="button">Essencial</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">HTML</span>
+      <div class="segment" id="seg-html">
+        <button class="seg active" data-val="self" type="button">Self-contained</button>
+        <button class="seg" data-val="markup" type="button">Só markup</button>
+      </div>
+    </div>
+
+    <button id="extract" class="primary" type="button">Extrair design system</button>
+
+    <div id="status" class="status" hidden></div>
+
+    <div id="result" hidden>
+      <div class="actions">
+        <button id="copy" class="ghost" type="button">Copiar .md</button>
+        <button id="download" class="ghost" type="button">Baixar .md</button>
+      </div>
+      <button id="downloadHtml" class="ghost full" type="button">Baixar HTML</button>
+      <textarea id="output" readonly spellcheck="false"></textarea>
+    </div>
+
+    <p class="foot">
+      Tokens derivados dos estilos computados + CSS completo da página.
+      Páginas <code>chrome://</code> não podem ser lidas.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
